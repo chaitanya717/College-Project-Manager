@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+<div th:fragment="sidebar(activePage)" class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <div class="brand">
+            <i class="bi bi-diagram-3-fill"></i>
+            <span>CRM System</span>
+        </div>
+    </div>
+    <div class="sidebar-menu">
+        <div class="menu-section">
+            <span class="menu-label">Main</span>
+            <a th:href="@{/dashboard}" th:class="'menu-item' + (${activePage == 'dashboard'} ? ' active' : '')">
+                <i class="bi bi-speedometer2"></i><span>Dashboard</span>
+            </a>
+        </div>
+        <div class="menu-section">
+            <span class="menu-label">CRM</span>
+            <a th:href="@{/customers}" th:class="'menu-item' + (${activePage == 'customers'} ? ' active' : '')">
+                <i class="bi bi-people-fill"></i><span>Customers</span>
+            </a>
+            <a th:href="@{/leads}" th:class="'menu-item' + (${activePage == 'leads'} ? ' active' : '')">
+                <i class="bi bi-funnel-fill"></i><span>Leads</span>
+            </a>
+            <a th:href="@{/opportunities}" th:class="'menu-item' + (${activePage == 'opportunities'} ? ' active' : '')">
+                <i class="bi bi-trophy-fill"></i><span>Opportunities</span>
+            </a>
+            <a th:href="@{/contacts}" th:class="'menu-item' + (${activePage == 'contacts'} ? ' active' : '')">
+                <i class="bi bi-person-lines-fill"></i><span>Contacts</span>
+            </a>
+        </div>
+        <div class="menu-section">
+            <span class="menu-label">Activities</span>
+            <a th:href="@{/interactions}" th:class="'menu-item' + (${activePage == 'interactions'} ? ' active' : '')">
+                <i class="bi bi-chat-dots-fill"></i><span>Interactions</span>
+            </a>
+            <a th:href="@{/calls}" th:class="'menu-item' + (${activePage == 'calls'} ? ' active' : '')">
+                <i class="bi bi-telephone-fill"></i><span>Calls</span>
+            </a>
+            <a th:href="@{/meetings}" th:class="'menu-item' + (${activePage == 'meetings'} ? ' active' : '')">
+                <i class="bi bi-camera-video-fill"></i><span>Meetings</span>
+            </a>
+            <a th:href="@{/followups}" th:class="'menu-item' + (${activePage == 'followups'} ? ' active' : '')">
+                <i class="bi bi-arrow-repeat"></i><span>Follow-ups</span>
+            </a>
+            <a th:href="@{/tasks}" th:class="'menu-item' + (${activePage == 'tasks'} ? ' active' : '')">
+                <i class="bi bi-check2-square"></i><span>Tasks</span>
+            </a>
+        </div>
+        <div class="menu-section">
+            <span class="menu-label">Support</span>
+            <a th:href="@{/inquiries}" th:class="'menu-item' + (${activePage == 'inquiries'} ? ' active' : '')">
+                <i class="bi bi-question-circle-fill"></i><span>Inquiries</span>
+            </a>
+            <a th:href="@{/complaints}" th:class="'menu-item' + (${activePage == 'complaints'} ? ' active' : '')">
+                <i class="bi bi-exclamation-triangle-fill"></i><span>Complaints</span>
+            </a>
+            <a th:href="@{/tickets}" th:class="'menu-item' + (${activePage == 'tickets'} ? ' active' : '')">
+                <i class="bi bi-ticket-fill"></i><span>Tickets</span>
+            </a>
+            <a th:href="@{/feedback}" th:class="'menu-item' + (${activePage == 'feedback'} ? ' active' : '')">
+                <i class="bi bi-star-fill"></i><span>Feedback</span>
+            </a>
+            <a th:href="@{/surveys}" th:class="'menu-item' + (${activePage == 'surveys'} ? ' active' : '')">
+                <i class="bi bi-clipboard2-check-fill"></i><span>Surveys</span>
+            </a>
+        </div>
+        <div class="menu-section">
+            <span class="menu-label">Sales</span>
+            <a th:href="@{/products}" th:class="'menu-item' + (${activePage == 'products'} ? ' active' : '')">
+                <i class="bi bi-box-seam-fill"></i><span>Products</span>
+            </a>
+            <a th:href="@{/services}" th:class="'menu-item' + (${activePage == 'services'} ? ' active' : '')">
+                <i class="bi bi-gear-fill"></i><span>Services</span>
+            </a>
+            <a th:href="@{/quotations}" th:class="'menu-item' + (${activePage == 'quotations'} ? ' active' : '')">
+                <i class="bi bi-file-earmark-text-fill"></i><span>Quotations</span>
+            </a>
+            <a th:href="@{/orders}" th:class="'menu-item' + (${activePage == 'orders'} ? ' active' : '')">
+                <i class="bi bi-bag-fill"></i><span>Orders</span>
+            </a>
+            <a th:href="@{/invoices}" th:class="'menu-item' + (${activePage == 'invoices'} ? ' active' : '')">
+                <i class="bi bi-receipt-cutoff"></i><span>Invoices</span>
+            </a>
+            <a th:href="@{/payments}" th:class="'menu-item' + (${activePage == 'payments'} ? ' active' : '')">
+                <i class="bi bi-credit-card-fill"></i><span>Payments</span>
+            </a>
+        </div>
+        <div class="menu-section">
+            <span class="menu-label">Management</span>
+            <a th:href="@{/documents}" th:class="'menu-item' + (${activePage == 'documents'} ? ' active' : '')">
+                <i class="bi bi-folder-fill"></i><span>Documents</span>
+            </a>
+            <a sec:authorize="hasRole('ADMIN')" th:href="@{/employees}" th:class="'menu-item' + (${activePage == 'employees'} ? ' active' : '')">
+                <i class="bi bi-person-badge-fill"></i><span>Employees</span>
+            </a>
+            <a th:href="@{/reports}" th:class="'menu-item' + (${activePage == 'reports'} ? ' active' : '')">
+                <i class="bi bi-bar-chart-fill"></i><span>Reports</span>
+            </a>
+        </div>
+    </div>
+</div>
+</body>
+</html>

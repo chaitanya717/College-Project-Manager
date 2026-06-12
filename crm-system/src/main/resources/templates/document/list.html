@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documents | CRM System</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.7/css/dataTables.bootstrap5.min.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/sidebar :: sidebar('documents')}"></div>
+<div class="main-content">
+    <div th:replace="~{fragments/topbar :: topbar}"></div>
+    <div class="page-content">
+        <div th:replace="~{fragments/alerts :: alerts}"></div>
+        <div class="page-header">
+            <div><h1 class="page-title"><i class="bi bi-folder-fill text-warning me-2"></i>Documents</h1></div>
+            <a th:href="@{/documents/upload}" class="btn btn-primary"><i class="bi bi-upload me-1"></i>Upload Document</a>
+        </div>
+        <div class="card">
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover datatable mb-0">
+                        <thead><tr><th>#</th><th>Title</th><th>Category</th><th>Customer</th><th>File Name</th><th>Size</th><th>Uploaded</th><th>Actions</th></tr></thead>
+                        <tbody>
+                            <tr th:each="d, stat : ${documents}">
+                                <td th:text="${stat.count}">1</td>
+                                <td th:text="${d.title}">-</td>
+                                <td th:text="${d.category != null ? d.category : '-'}">-</td>
+                                <td th:text="${d.customer != null and d.customer.user != null ? d.customer.user.name : '-'}">-</td>
+                                <td><i class="bi bi-file-earmark me-1"></i><span th:text="${d.fileName != null ? d.fileName : '-'}">-</span></td>
+                                <td th:text="${d.fileSize != null ? (d.fileSize / 1024) + ' KB' : '-'}">-</td>
+                                <td th:text="${d.createdAt != null ? #temporals.format(d.createdAt, 'dd MMM yyyy') : '-'}">-</td>
+                                <td>
+                                    <div class="action-btns">
+                                        <a th:href="@{/documents/{id}/delete(id=${d.id})}" class="btn btn-sm btn-outline-danger" data-confirm="Delete document?"><i class="bi bi-trash"></i></a>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr th:if="${documents == null or documents.isEmpty()}"><td colspan="8" class="text-center text-muted py-4">No documents uploaded.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.7/js/dataTables.bootstrap5.min.js"></script>
+<script th:src="@{/js/main.js}"></script>
+</body>
+</html>

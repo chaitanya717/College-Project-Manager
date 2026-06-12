@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leads | CRM System</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.7/css/dataTables.bootstrap5.min.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/sidebar :: sidebar('leads')}"></div>
+<div class="main-content">
+    <div th:replace="~{fragments/topbar :: topbar}"></div>
+    <div class="page-content">
+        <div th:replace="~{fragments/alerts :: alerts}"></div>
+        <div class="page-header">
+            <div>
+                <h1 class="page-title"><i class="bi bi-funnel-fill text-success me-2"></i>Lead Management</h1>
+                <p class="page-subtitle">Track and manage your leads pipeline</p>
+            </div>
+            <a th:href="@{/leads/new}" class="btn btn-primary"><i class="bi bi-plus-circle-fill me-1"></i>New Lead</a>
+        </div>
+
+        <!-- Filters -->
+        <div class="card mb-3">
+            <div class="card-body py-2">
+                <form th:action="@{/leads}" method="get" class="d-flex gap-2 flex-wrap align-items-center">
+                    <div class="input-group" style="max-width:300px">
+                        <span class="input-group-text"><i class="bi bi-search"></i></span>
+                        <input type="text" name="search" class="form-control" placeholder="Search leads..." th:value="${search}">
+                    </div>
+                    <select name="status" class="form-select" style="max-width:180px">
+                        <option value="">All Status</option>
+                        <option th:each="s : ${statuses}" th:value="${s}" th:text="${s}" th:selected="${selectedStatus == s}"></option>
+                    </select>
+                    <button type="submit" class="btn btn-primary">Filter</button>
+                    <a th:href="@{/leads}" class="btn btn-outline-secondary">Clear</a>
+                </form>
+            </div>
+        </div>
+
+        <!-- Pipeline Summary -->
+        <div class="row g-2 mb-3">
+            <div class="col" th:each="s : ${statuses}">
+                <a th:href="@{/leads(status=${s})}" class="text-decoration-none">
+                    <div class="pipeline-stage" th:classappend="${selectedStatus == s} ? 'border-primary' : ''">
+                        <div class="count small fw-bold" th:text="${leads != null ? leads.stream().filter(l -> s.equals(l.status)).count() : 0}">0</div>
+                        <div class="label" style="font-size:0.65rem" th:text="${s}">STATUS</div>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header"><i class="bi bi-table me-2"></i>Leads (<span th:text="${leads != null ? leads.size() : 0}">0</span>)</div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover datatable mb-0">
+                        <thead>
+                            <tr>
+                                <th>#</th><th>Name</th><th>Company</th><th>Source</th><th>Status</th><th>Priority</th><th>Value</th><th>Assigned To</th><th>Expected Close</th><th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="l, stat : ${leads}">
+                                <td th:text="${stat.count}">1</td>
+                                <td>
+                                    <a th:href="@{/leads/{id}(id=${l.id})}" class="fw-semibold text-decoration-none" th:text="${l.name}">Name</a>
+                                    <div class="text-muted small" th:text="${l.email}">email</div>
+                                </td>
+                                <td th:text="${l.company != null ? l.company : '-'}">-</td>
+                                <td th:text="${l.source != null ? l.source : '-'}">-</td>
+                                <td><span class="badge" th:classappend="'status-' + ${l.status.toLowerCase()}" th:text="${l.status}">NEW</span></td>
+                                <td><span class="badge" th:classappend="'priority-' + ${l.priority.toLowerCase()}" th:text="${l.priority}">MEDIUM</span></td>
+                                <td th:text="${l.leadValue != null ? '₹' + #numbers.formatDecimal(l.leadValue, 0, 'COMMA', 0, 'POINT') : '-'}">-</td>
+                                <td th:text="${l.assignedTo != null and l.assignedTo.user != null ? l.assignedTo.user.name : 'Unassigned'}">-</td>
+                                <td th:text="${l.expectedCloseDate != null ? #temporals.format(l.expectedCloseDate, 'dd MMM yyyy') : '-'}">-</td>
+                                <td>
+                                    <div class="action-btns">
+                                        <a th:href="@{/leads/{id}(id=${l.id})}" class="btn btn-sm btn-outline-primary"><i class="bi bi-eye"></i></a>
+                                        <a th:href="@{/leads/{id}/edit(id=${l.id})}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-pencil"></i></a>
+                                        <a th:href="@{/leads/{id}/assign(id=${l.id})}" class="btn btn-sm btn-outline-info" title="Assign"><i class="bi bi-person-check"></i></a>
+                                        <a th:href="@{/leads/{id}/delete(id=${l.id})}" class="btn btn-sm btn-outline-danger" data-confirm="Delete this lead?"><i class="bi bi-trash"></i></a>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr th:if="${leads == null or leads.isEmpty()}">
+                                <td colspan="10" class="text-center text-muted py-4">No leads found. <a th:href="@{/leads/new}">Add your first lead</a>.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.7/js/dataTables.bootstrap5.min.js"></script>
+<script th:src="@{/js/main.js}"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complaint | CRM System</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/sidebar :: sidebar('complaints')}"></div>
+<div class="main-content">
+    <div th:replace="~{fragments/topbar :: topbar}"></div>
+    <div class="page-content">
+        <div class="page-header">
+            <h1 class="page-title" th:text="${complaint.id == null ? 'New Complaint' : 'Edit Complaint'}">Complaint</h1>
+            <a th:href="@{/complaints}" class="btn btn-outline-secondary"><i class="bi bi-arrow-left me-1"></i>Back</a>
+        </div>
+        <form th:action="@{/complaints/save}" method="post">
+            <input type="hidden" name="id" th:value="${complaint.id}">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="mb-3"><label class="form-label">Title <span class="text-danger">*</span></label><input type="text" name="title" class="form-control" th:value="${complaint.title}" required></div>
+                        <div class="mb-3"><label class="form-label">Customer</label><select name="customer.id" class="form-select"><option value="">-- Select --</option><option th:each="c : ${customers}" th:value="${c.id}" th:text="${c.user != null ? c.user.name : ''}" th:selected="${complaint.customer != null and complaint.customer.id == c.id}"></option></select></div>
+                        <div class="mb-3"><label class="form-label">Assigned To</label><select name="assignedTo.id" class="form-select"><option value="">-- Select --</option><option th:each="e : ${employees}" th:value="${e.id}" th:text="${e.user != null ? e.user.name : ''}" th:selected="${complaint.assignedTo != null and complaint.assignedTo.id == e.id}"></option></select></div>
+                        <div class="mb-3"><label class="form-label">Category</label><select name="category" class="form-select"><option th:each="cat : ${categories}" th:value="${cat}" th:text="${cat}" th:selected="${complaint.category == cat}"></option></select></div>
+                        <div class="mb-3"><label class="form-label">Severity</label><select name="severity" class="form-select"><option th:each="s : ${severities}" th:value="${s}" th:text="${s}" th:selected="${complaint.severity == s}"></option></select></div>
+                        <div class="mb-3"><label class="form-label">Status</label><select name="status" class="form-select"><option th:each="s : ${statuses != null ? statuses : #lists.toList({'OPEN','ASSIGNED','IN_PROGRESS','RESOLVED','CLOSED'})}" th:value="${s}" th:text="${s}" th:selected="${complaint.status == s}"></option></select></div>
+                        <div class="mb-3"><label class="form-label">Description <span class="text-danger">*</span></label><textarea name="description" class="form-control" rows="5" required th:text="${complaint.description}"></textarea></div>
+                        <div class="mb-3"><label class="form-label">Resolution</label><textarea name="resolution" class="form-control" rows="3" th:text="${complaint.resolution}"></textarea></div>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-3 d-flex gap-2">
+                <button type="submit" class="btn btn-primary">Save Complaint</button>
+                <a th:href="@{/complaints}" class="btn btn-outline-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script th:src="@{/js/main.js}"></script>
+</body>
+</html>

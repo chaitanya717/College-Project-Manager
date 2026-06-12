@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meetings | CRM System</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.7/css/dataTables.bootstrap5.min.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/sidebar :: sidebar('meetings')}"></div>
+<div class="main-content">
+    <div th:replace="~{fragments/topbar :: topbar}"></div>
+    <div class="page-content">
+        <div th:replace="~{fragments/alerts :: alerts}"></div>
+        <div class="page-header">
+            <div><h1 class="page-title"><i class="bi bi-camera-video-fill text-primary me-2"></i>Meetings</h1></div>
+            <a th:href="@{/meetings/new}" class="btn btn-primary"><i class="bi bi-plus-circle-fill me-1"></i>Schedule Meeting</a>
+        </div>
+        <div class="card">
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover datatable mb-0">
+                        <thead><tr><th>#</th><th>Title</th><th>Customer</th><th>Type</th><th>Start Time</th><th>Location</th><th>Status</th><th>Actions</th></tr></thead>
+                        <tbody>
+                            <tr th:each="m, stat : ${meetings}">
+                                <td th:text="${stat.count}">1</td>
+                                <td th:text="${m.title}">-</td>
+                                <td th:text="${m.customer != null and m.customer.user != null ? m.customer.user.name : '-'}">-</td>
+                                <td th:text="${m.type != null ? m.type : '-'}">-</td>
+                                <td th:text="${m.startTime != null ? #temporals.format(m.startTime, 'dd MMM yyyy HH:mm') : '-'}">-</td>
+                                <td th:text="${m.location != null ? m.location : '-'}">-</td>
+                                <td><span class="badge" th:classappend="'status-' + ${m.status.toLowerCase()}" th:text="${m.status}">-</span></td>
+                                <td>
+                                    <div class="action-btns">
+                                        <a th:href="@{/meetings/{id}/edit(id=${m.id})}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-pencil"></i></a>
+                                        <a th:href="@{/meetings/{id}/delete(id=${m.id})}" class="btn btn-sm btn-outline-danger" data-confirm="Delete?"><i class="bi bi-trash"></i></a>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr th:if="${meetings == null or meetings.isEmpty()}"><td colspan="8" class="text-center text-muted py-4">No meetings scheduled.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.7/js/dataTables.bootstrap5.min.js"></script>
+<script th:src="@{/js/main.js}"></script>
+</body>
+</html>

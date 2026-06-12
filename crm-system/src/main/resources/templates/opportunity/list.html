@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Opportunities | CRM System</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.7/css/dataTables.bootstrap5.min.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/sidebar :: sidebar('opportunities')}"></div>
+<div class="main-content">
+    <div th:replace="~{fragments/topbar :: topbar}"></div>
+    <div class="page-content">
+        <div th:replace="~{fragments/alerts :: alerts}"></div>
+        <div class="page-header">
+            <div>
+                <h1 class="page-title"><i class="bi bi-trophy-fill text-warning me-2"></i>Opportunities</h1>
+                <p class="page-subtitle">Track your sales pipeline opportunities</p>
+            </div>
+            <a th:href="@{/opportunities/new}" class="btn btn-primary"><i class="bi bi-plus-circle-fill me-1"></i>New Opportunity</a>
+        </div>
+        <!-- Pipeline stages -->
+        <div class="row g-2 mb-3">
+            <div class="col" th:each="stage : ${stages}">
+                <div class="pipeline-stage text-center">
+                    <div class="count small fw-bold text-primary" th:text="${opportunities != null ? opportunities.stream().filter(o -> stage.equals(o.stage)).count() : 0}">0</div>
+                    <div class="label" style="font-size:0.65rem" th:text="${stage}">STAGE</div>
+                </div>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover datatable mb-0">
+                        <thead><tr><th>#</th><th>Title</th><th>Customer</th><th>Stage</th><th>Value</th><th>Probability</th><th>Expected Close</th><th>Actions</th></tr></thead>
+                        <tbody>
+                            <tr th:each="o, stat : ${opportunities}">
+                                <td th:text="${stat.count}">1</td>
+                                <td th:text="${o.title}">-</td>
+                                <td th:text="${o.customer != null and o.customer.user != null ? o.customer.user.name : '-'}">-</td>
+                                <td><span class="badge bg-primary" th:text="${o.stage}">-</span></td>
+                                <td th:text="${o.value != null ? '₹' + #numbers.formatDecimal(o.value, 0, 'COMMA', 0, 'POINT') : '-'}">-</td>
+                                <td th:text="${o.probability != null ? o.probability + '%' : '-'}">-</td>
+                                <td th:text="${o.expectedCloseDate != null ? #temporals.format(o.expectedCloseDate, 'dd MMM yyyy') : '-'}">-</td>
+                                <td>
+                                    <div class="action-btns">
+                                        <a th:href="@{/opportunities/{id}/edit(id=${o.id})}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-pencil"></i></a>
+                                        <a th:href="@{/opportunities/{id}/delete(id=${o.id})}" class="btn btn-sm btn-outline-danger" data-confirm="Delete?"><i class="bi bi-trash"></i></a>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr th:if="${opportunities == null or opportunities.isEmpty()}">
+                                <td colspan="8" class="text-center text-muted py-4">No opportunities. <a th:href="@{/opportunities/new}">Add one</a>.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.7/js/dataTables.bootstrap5.min.js"></script>
+<script th:src="@{/js/main.js}"></script>
+</body>
+</html>

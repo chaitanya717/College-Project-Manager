@@ -1,0 +1,138 @@
+ i want build Project for my collage last year  in
+ java , springboot and html css javascript and xamp server mysql for database,- project should be run with single Run and run on localhost:8080 combined project in one and full working on given port , aLSO add Proper Seed File if database,table, schema not create to it through seed file properly Customer Relationship Management (CRM) System the project should have this features  : 
+
+1. Admin Login
+
+
+2. Employee Login
+
+
+3. Customer Registration
+
+
+4. Customer Login
+
+
+5. Role Management
+
+
+6. Change Password
+
+8. Customer Profile Management
+
+
+9. Customer Information Management
+
+
+10. Customer Segmentation
+
+
+11. Lead Management
+
+
+12. Lead Assignment
+
+
+13. Lead Tracking
+
+
+14. Opportunity Management
+
+
+15. Contact Management
+
+
+16. Customer Interaction Tracking
+
+
+17. Call Management
+
+
+18. Meeting Management
+
+
+19. Follow-up Management
+
+
+20. Inquiry Management
+
+
+21. Complaint Management
+
+
+22. Ticket Management
+
+
+23. Customer Support Management
+
+
+24. Service Request Management
+
+
+27. Customer Feedback Management
+
+
+28. Customer Satisfaction Survey
+
+
+29. Product Management
+
+
+30. Service Management
+
+
+31. Quotation Management
+
+
+32. Sales Management
+
+
+33. Order Management
+
+
+34. Invoice Management
+
+
+35. Payment Tracking
+
+
+36. Customer History Tracking
+
+
+37. Document Upload Management
+
+39. Task Management
+
+
+40. Employee Performance Tracking
+
+
+47. Report Generation
+
+
+48. Sales Reports
+
+
+49. Customer Reports
+
+
+50. Performance Reports
+
+
+51. PDF Report Export
+
+
+52. Excel Report Export
+
+
+53. Search Functionality
+
+
+54. Notification and Alerts
+
+make this feature mendatory all have proper crud implementation place its needed do it make ir proper project with setup documentation and seed database file
+
+
+
+
+550 marks साठी Lead Management, Customer Management, Sales Management, Complaint/Ticket Management, Reports, Dashboard, Email/SMS Notifications असतील तर CRM project चांगला आणि advanced मानला जातो.

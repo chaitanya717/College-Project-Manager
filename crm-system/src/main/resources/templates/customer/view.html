@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Details | CRM System</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/sidebar :: sidebar('customers')}"></div>
+<div class="main-content">
+    <div th:replace="~{fragments/topbar :: topbar}"></div>
+    <div class="page-content">
+        <div class="page-header">
+            <div>
+                <h1 class="page-title" th:text="${customer.user != null ? customer.user.name : 'Customer Details'}">Customer</h1>
+                <p class="page-subtitle" th:text="${customer.companyName != null ? customer.companyName : ''}">Company</p>
+            </div>
+            <div class="d-flex gap-2">
+                <a th:href="@{/customers/{id}/edit(id=${customer.id})}" class="btn btn-primary"><i class="bi bi-pencil me-1"></i>Edit</a>
+                <a th:href="@{/customers}" class="btn btn-outline-secondary"><i class="bi bi-arrow-left me-1"></i>Back</a>
+            </div>
+        </div>
+
+        <div class="row g-3">
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body text-center py-4">
+                        <div class="avatar mx-auto mb-3" style="width:64px;height:64px;font-size:1.5rem;background:var(--primary);color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;" th:text="${customer.user != null ? customer.user.name.substring(0,1).toUpperCase() : 'C'}">C</div>
+                        <h5 class="fw-bold" th:text="${customer.user != null ? customer.user.name : '-'}">Name</h5>
+                        <p class="text-muted small mb-2" th:text="${customer.user != null ? customer.user.email : '-'}">email</p>
+                        <p class="text-muted small mb-2" th:text="${customer.user != null ? customer.user.phone : '-'}">phone</p>
+                        <span class="badge" th:classappend="'segment-' + ${customer.segment != null ? customer.segment.toLowerCase() : 'new'}" th:text="${customer.segment != null ? customer.segment : '-'}">SEGMENT</span>
+                        <span th:if="${customer.active}" class="badge bg-success ms-1">Active</span>
+                        <span th:unless="${customer.active}" class="badge bg-secondary ms-1">Inactive</span>
+                    </div>
+                    <div class="card-body border-top">
+                        <div class="row g-2 text-center">
+                            <div class="col-4">
+                                <div class="fw-bold" th:text="${customer.totalOrders != null ? customer.totalOrders : 0}">0</div>
+                                <div class="text-muted small">Orders</div>
+                            </div>
+                            <div class="col-4">
+                                <div class="fw-bold" th:text="${customer.totalRevenue != null ? '₹' + #numbers.formatDecimal(customer.totalRevenue, 0, 'COMMA', 0, 'POINT') : '₹0'}">₹0</div>
+                                <div class="text-muted small">Revenue</div>
+                            </div>
+                            <div class="col-4">
+                                <div class="fw-bold" th:text="${customer.satisfactionScore != null ? #numbers.formatDecimal(customer.satisfactionScore, 1, 1) : '-'}">-</div>
+                                <div class="text-muted small">Rating</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card mt-3">
+                    <div class="card-header"><i class="bi bi-building me-2"></i>Company</div>
+                    <div class="card-body">
+                        <dl class="row mb-0 small">
+                            <dt class="col-5 text-muted">Company</dt><dd class="col-7" th:text="${customer.companyName != null ? customer.companyName : '-'}">-</dd>
+                            <dt class="col-5 text-muted">Industry</dt><dd class="col-7" th:text="${customer.industry != null ? customer.industry : '-'}">-</dd>
+                            <dt class="col-5 text-muted">Website</dt><dd class="col-7"><a th:href="${customer.website}" target="_blank" th:text="${customer.website != null ? customer.website : '-'}">-</a></dd>
+                            <dt class="col-5 text-muted">Source</dt><dd class="col-7" th:text="${customer.source != null ? customer.source : '-'}">-</dd>
+                            <dt class="col-5 text-muted">GSTIN</dt><dd class="col-7" th:text="${customer.gstin != null ? customer.gstin : '-'}">-</dd>
+                            <dt class="col-5 text-muted">City</dt><dd class="col-7" th:text="${customer.city != null ? customer.city : '-'}">-</dd>
+                            <dt class="col-5 text-muted">Country</dt><dd class="col-7" th:text="${customer.country != null ? customer.country : '-'}">-</dd>
+                            <dt class="col-5 text-muted">Assigned To</dt><dd class="col-7" th:text="${customer.assignedEmployee != null ? customer.assignedEmployee.user.name : 'Unassigned'}">-</dd>
+                        </dl>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-8">
+                <!-- Tabs -->
+                <ul class="nav nav-tabs mb-3">
+                    <li class="nav-item"><a class="nav-link active" data-bs-toggle="tab" href="#contacts">Contacts (<span th:text="${contacts != null ? contacts.size() : 0}">0</span>)</a></li>
+                    <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#interactions">Interactions (<span th:text="${interactions != null ? interactions.size() : 0}">0</span>)</a></li>
+                    <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#calls">Calls (<span th:text="${calls != null ? calls.size() : 0}">0</span>)</a></li>
+                    <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#meetings">Meetings (<span th:text="${meetings != null ? meetings.size() : 0}">0</span>)</a></li>
+                    <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#documents">Documents (<span th:text="${documents != null ? documents.size() : 0}">0</span>)</a></li>
+                </ul>
+
+                <div class="tab-content">
+                    <!-- Contacts Tab -->
+                    <div class="tab-pane fade show active" id="contacts">
+                        <div class="card">
+                            <div class="card-header d-flex justify-content-between">
+                                <span>Contacts</span>
+                                <a th:href="@{/contacts/new}" class="btn btn-sm btn-primary">+ Add Contact</a>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="table table-hover mb-0 small">
+                                    <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Designation</th></tr></thead>
+                                    <tbody>
+                                        <tr th:each="c : ${contacts}">
+                                            <td th:text="${c.name}">-</td>
+                                            <td th:text="${c.email != null ? c.email : '-'}">-</td>
+                                            <td th:text="${c.phone != null ? c.phone : '-'}">-</td>
+                                            <td th:text="${c.designation != null ? c.designation : '-'}">-</td>
+                                        </tr>
+                                        <tr th:if="${contacts == null or contacts.isEmpty()}"><td colspan="4" class="text-center text-muted py-3">No contacts yet.</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Interactions Tab -->
+                    <div class="tab-pane fade" id="interactions">
+                        <div class="card">
+                            <div class="card-header d-flex justify-content-between">
+                                <span>Interactions</span>
+                                <a th:href="@{/interactions/new}" class="btn btn-sm btn-primary">+ Log Interaction</a>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="table table-hover mb-0 small">
+                                    <thead><tr><th>Type</th><th>Subject</th><th>Date</th><th>Outcome</th></tr></thead>
+                                    <tbody>
+                                        <tr th:each="i : ${interactions}">
+                                            <td><span class="badge bg-info" th:text="${i.type}">-</span></td>
+                                            <td th:text="${i.subject}">-</td>
+                                            <td th:text="${i.interactionDate != null ? #temporals.format(i.interactionDate, 'dd MMM yyyy') : '-'}">-</td>
+                                            <td th:text="${i.outcome != null ? i.outcome : '-'}">-</td>
+                                        </tr>
+                                        <tr th:if="${interactions == null or interactions.isEmpty()}"><td colspan="4" class="text-center text-muted py-3">No interactions logged.</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Calls Tab -->
+                    <div class="tab-pane fade" id="calls">
+                        <div class="card">
+                            <div class="card-header d-flex justify-content-between">
+                                <span>Calls</span>
+                                <a th:href="@{/calls/new}" class="btn btn-sm btn-primary">+ Log Call</a>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="table table-hover mb-0 small">
+                                    <thead><tr><th>Direction</th><th>Subject</th><th>Date</th><th>Status</th><th>Duration</th></tr></thead>
+                                    <tbody>
+                                        <tr th:each="c : ${calls}">
+                                            <td th:text="${c.direction}">-</td>
+                                            <td th:text="${c.subject != null ? c.subject : '-'}">-</td>
+                                            <td th:text="${c.callDate != null ? #temporals.format(c.callDate, 'dd MMM yyyy') : '-'}">-</td>
+                                            <td><span class="badge" th:classappend="'status-' + ${c.status.toLowerCase()}" th:text="${c.status}">-</span></td>
+                                            <td th:text="${c.durationMinutes != null ? c.durationMinutes + ' min' : '-'}">-</td>
+                                        </tr>
+                                        <tr th:if="${calls == null or calls.isEmpty()}"><td colspan="5" class="text-center text-muted py-3">No calls logged.</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Meetings Tab -->
+                    <div class="tab-pane fade" id="meetings">
+                        <div class="card">
+                            <div class="card-header d-flex justify-content-between">
+                                <span>Meetings</span>
+                                <a th:href="@{/meetings/new}" class="btn btn-sm btn-primary">+ Schedule Meeting</a>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="table table-hover mb-0 small">
+                                    <thead><tr><th>Title</th><th>Type</th><th>Start</th><th>Status</th><th>Location</th></tr></thead>
+                                    <tbody>
+                                        <tr th:each="m : ${meetings}">
+                                            <td th:text="${m.title}">-</td>
+                                            <td th:text="${m.type != null ? m.type : '-'}">-</td>
+                                            <td th:text="${m.startTime != null ? #temporals.format(m.startTime, 'dd MMM yyyy HH:mm') : '-'}">-</td>
+                                            <td><span class="badge" th:classappend="'status-' + ${m.status.toLowerCase()}" th:text="${m.status}">-</span></td>
+                                            <td th:text="${m.location != null ? m.location : '-'}">-</td>
+                                        </tr>
+                                        <tr th:if="${meetings == null or meetings.isEmpty()}"><td colspan="5" class="text-center text-muted py-3">No meetings scheduled.</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Documents Tab -->
+                    <div class="tab-pane fade" id="documents">
+                        <div class="card">
+                            <div class="card-header d-flex justify-content-between">
+                                <span>Documents</span>
+                                <a th:href="@{/documents/upload}" class="btn btn-sm btn-primary">+ Upload</a>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="table table-hover mb-0 small">
+                                    <thead><tr><th>Title</th><th>Category</th><th>File</th><th>Date</th></tr></thead>
+                                    <tbody>
+                                        <tr th:each="d : ${documents}">
+                                            <td th:text="${d.title}">-</td>
+                                            <td th:text="${d.category != null ? d.category : '-'}">-</td>
+                                            <td th:text="${d.fileName != null ? d.fileName : '-'}">-</td>
+                                            <td th:text="${d.createdAt != null ? #temporals.format(d.createdAt, 'dd MMM yyyy') : '-'}">-</td>
+                                        </tr>
+                                        <tr th:if="${documents == null or documents.isEmpty()}"><td colspan="4" class="text-center text-muted py-3">No documents uploaded.</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script th:src="@{/js/main.js}"></script>
+</body>
+</html>

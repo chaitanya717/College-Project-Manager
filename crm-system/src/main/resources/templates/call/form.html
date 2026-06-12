@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Call | CRM System</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/sidebar :: sidebar('calls')}"></div>
+<div class="main-content">
+    <div th:replace="~{fragments/topbar :: topbar}"></div>
+    <div class="page-content">
+        <div class="page-header">
+            <h1 class="page-title" th:text="${call.id == null ? 'Log New Call' : 'Edit Call'}">Call</h1>
+            <a th:href="@{/calls}" class="btn btn-outline-secondary"><i class="bi bi-arrow-left me-1"></i>Back</a>
+        </div>
+        <form th:action="@{/calls/save}" method="post">
+            <input type="hidden" name="id" th:value="${call.id}">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="mb-3"><label class="form-label">Direction</label><select name="direction" class="form-select"><option th:each="d : ${directions}" th:value="${d}" th:text="${d}" th:selected="${call.direction == d}"></option></select></div>
+                        <div class="mb-3"><label class="form-label">Subject</label><input type="text" name="subject" class="form-control" th:value="${call.subject}"></div>
+                        <div class="mb-3"><label class="form-label">Customer</label><select name="customer.id" class="form-select"><option value="">-- Select --</option><option th:each="c : ${customers}" th:value="${c.id}" th:text="${c.user != null ? c.user.name : ''}" th:selected="${call.customer != null and call.customer.id == c.id}"></option></select></div>
+                        <div class="mb-3"><label class="form-label">Employee</label><select name="employee.id" class="form-select"><option value="">-- Select --</option><option th:each="e : ${employees}" th:value="${e.id}" th:text="${e.user != null ? e.user.name : ''}" th:selected="${call.employee != null and call.employee.id == e.id}"></option></select></div>
+                        <div class="mb-3"><label class="form-label">Date &amp; Time</label><input type="datetime-local" name="callDate" class="form-control"></div>
+                        <div class="mb-3"><label class="form-label">Duration (minutes)</label><input type="number" name="durationMinutes" class="form-control" th:value="${call.durationMinutes}"></div>
+                        <div class="mb-3"><label class="form-label">Status</label><select name="status" class="form-select"><option th:each="s : ${statuses}" th:value="${s}" th:text="${s}" th:selected="${call.status == s}"></option></select></div>
+                        <div class="mb-3"><label class="form-label">Notes</label><textarea name="notes" class="form-control" rows="3" th:text="${call.notes}"></textarea></div>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-3 d-flex gap-2">
+                <button type="submit" class="btn btn-primary">Save Call</button>
+                <a th:href="@{/calls}" class="btn btn-outline-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script th:src="@{/js/main.js}"></script>
+</body>
+</html>

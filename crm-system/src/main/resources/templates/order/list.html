@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orders | CRM System</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.7/css/dataTables.bootstrap5.min.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/sidebar :: sidebar('orders')}"></div>
+<div class="main-content">
+    <div th:replace="~{fragments/topbar :: topbar}"></div>
+    <div class="page-content">
+        <div th:replace="~{fragments/alerts :: alerts}"></div>
+        <div class="page-header">
+            <div><h1 class="page-title"><i class="bi bi-bag-fill text-warning me-2"></i>Sales Orders</h1></div>
+            <a th:href="@{/orders/new}" class="btn btn-primary"><i class="bi bi-plus-circle-fill me-1"></i>New Order</a>
+        </div>
+        <div class="card">
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover datatable mb-0">
+                        <thead><tr><th>#</th><th>Order#</th><th>Customer</th><th>Status</th><th>Subtotal</th><th>Tax</th><th>Total</th><th>Order Date</th><th>Delivery Date</th><th>Actions</th></tr></thead>
+                        <tbody>
+                            <tr th:each="o, stat : ${orders}">
+                                <td th:text="${stat.count}">1</td>
+                                <td><span class="badge bg-secondary" th:text="${o.orderNumber}">-</span></td>
+                                <td th:text="${o.customer != null and o.customer.user != null ? o.customer.user.name : '-'}">-</td>
+                                <td><span class="badge" th:classappend="'status-' + ${o.status.toLowerCase()}" th:text="${o.status}">-</span></td>
+                                <td th:text="${o.subtotal != null ? '₹' + #numbers.formatDecimal(o.subtotal, 0, 'COMMA', 0, 'POINT') : '-'}">-</td>
+                                <td th:text="${o.taxAmount != null ? '₹' + #numbers.formatDecimal(o.taxAmount, 0, 'COMMA', 0, 'POINT') : '-'}">-</td>
+                                <td class="fw-bold" th:text="${o.totalAmount != null ? '₹' + #numbers.formatDecimal(o.totalAmount, 0, 'COMMA', 0, 'POINT') : '-'}">-</td>
+                                <td th:text="${o.orderDate != null ? #temporals.format(o.orderDate, 'dd MMM yyyy') : '-'}">-</td>
+                                <td th:text="${o.deliveryDate != null ? #temporals.format(o.deliveryDate, 'dd MMM yyyy') : '-'}">-</td>
+                                <td>
+                                    <div class="action-btns">
+                                        <a th:href="@{/orders/{id}/edit(id=${o.id})}" class="btn btn-sm btn-outline-secondary"><i class="bi bi-pencil"></i></a>
+                                        <a th:href="@{/orders/{id}/delete(id=${o.id})}" class="btn btn-sm btn-outline-danger" data-confirm="Delete?"><i class="bi bi-trash"></i></a>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr th:if="${orders == null or orders.isEmpty()}"><td colspan="10" class="text-center text-muted py-4">No orders found.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.7/js/dataTables.bootstrap5.min.js"></script>
+<script th:src="@{/js/main.js}"></script>
+</body>
+</html>
